@@ -7,5 +7,5 @@ public class Expedition {
     private int collectedRelics = 0;
     private int requiredRelics = 0;
     private int moves = 0;
-    private String status = "notStarted";
+    private String status = "NOT_STARTED";
 }
