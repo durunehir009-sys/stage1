@@ -7,7 +7,7 @@ public class Main {
         while (true) {
             System.out.println("Relic Expedition | 1 - Yeni oyun | 0 - Çıkış");
             if (!input.hasNextLine()) return;
-            String choice = input.nextLine().trim();
+             String choice = input.nextLine().trim();
             if (choice.equals("0")) return;
             if (!choice.equals("1")) {
                 System.out.println("1 veya 0 gir.");
