@@ -1,3 +1,4 @@
+import java.util.Locale;
 import java.util.Random;
 
 public class Expedition {
@@ -48,6 +49,28 @@ public class Expedition {
             copy[i] = map[i].clone();
         }
         return copy;
+    }
+
+    public String execute(String command) {
+        if (command == null) return "INVALID_COMMAND";
+
+        String choice = command.strip().toUpperCase(Locale.ROOT);
+        switch (choice) {
+            case "U", "D", "L", "R":
+                return move(choice);
+            case "STATUS":
+                return getStatus();
+            case "MAP":
+                return renderMap();
+            case "HELP":
+                return "U D L R status map help quit";
+            case "QUIT":
+                if (!status.equals("ACTIVE")) return "NOT_ACTIVE";
+                status = "ABANDONED";
+                return "QUIT";
+            default:
+                return "INVALID_COMMAND";
+        }
     }
 
     public String move(String direction) {
